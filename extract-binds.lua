@@ -26,7 +26,22 @@ stub = setmetatable({}, {
   end,
 })
 
-hl = setmetatable({}, { __index = function() return stub end })
+-- Stub live Hyprland query helpers so Omarchy 4.6+ modules (e.g. qconsole.lua,
+-- workspace-modes.lua) do not error comparing a stub table with a number or
+-- loop infinitely in ipairs() during offline config replay.
+hl = setmetatable({
+  get_active_monitor = function() return nil end,
+  get_active_window = function() return nil end,
+  get_active_workspace = function() return nil end,
+  get_config = function() return nil end,
+  get_monitor = function() return nil end,
+  get_window = function() return nil end,
+  get_workspace = function() return nil end,
+  get_monitors = function() return {} end,
+  get_windows = function() return {} end,
+  get_workspaces = function() return {} end,
+  get_workspace_windows = function() return {} end,
+}, { __index = function() return stub end })
 
 local function clean(text)
   return (tostring(text):gsub("[\t\n]", " "))
